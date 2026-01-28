@@ -1,65 +1,68 @@
-import Image from "next/image";
+"use client";
+import { useState } from "react";
 
 export default function Home() {
+  const [resultado, setResultado] = useState("");
+
+  const calcular = (tipo: "acao" | "valor", valor: string) => {
+    if (tipo === "acao") {
+      if (valor === "c") setResultado("");
+      if (["+", "-", "*", "/", "."].includes(valor)) setResultado((prev) => prev + valor);
+      if (valor === "=") {
+        try {
+          const valorCampo = eval(resultado);
+          setResultado(String(valorCampo));
+        } catch {
+          setResultado("Erro");
+        }
+      }
+    } else {
+      setResultado((prev) => prev + valor);
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="min-h-screen bg-gray-300 flex items-center justify-center">
+      <div className="bg-gray-700 p-4 rounded-xl shadow-2xl border border-black w-80">
+        {/* Visor */}
+        <input
+          type="text"
+          value={resultado}
+          placeholder="0"
+          disabled
+          className="w-full text-right text-2xl mb-4 px-3 py-2 rounded bg-green-200 border border-black shadow-inner"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        {/* Grade de botões */}
+        <div className="grid grid-cols-4 gap-2">
+          {/* Linha 1 */}
+          <button onClick={() => calcular("acao", "c")} className="col-span-2 h-12 bg-red-500 text-white font-bold rounded shadow">C</button>
+          <button onClick={() => calcular("acao", "/")} className="h-12 bg-gray-400 text-black font-bold rounded shadow">÷</button>
+          <button onClick={() => calcular("acao", "*")} className="h-12 bg-gray-400 text-black font-bold rounded shadow">×</button>
+
+          {/* Linha 2 */}
+          <button onClick={() => calcular("valor", "7")} className="h-12 bg-yellow-500 text-black font-bold rounded shadow">7</button>
+          <button onClick={() => calcular("valor", "8")} className="h-12 bg-yellow-500 text-black font-bold rounded shadow">8</button>
+          <button onClick={() => calcular("valor", "9")} className="h-12 bg-yellow-500 text-black font-bold rounded shadow">9</button>
+          <button onClick={() => calcular("acao", "-")} className="h-12 bg-gray-400 text-black font-bold rounded shadow">−</button>
+
+          {/* Linha 3 */}
+          <button onClick={() => calcular("valor", "4")} className="h-12 bg-yellow-500 text-black font-bold rounded shadow">4</button>
+          <button onClick={() => calcular("valor", "5")} className="h-12 bg-yellow-500 text-black font-bold rounded shadow">5</button>
+          <button onClick={() => calcular("valor", "6")} className="h-12 bg-yellow-500 text-black font-bold rounded shadow">6</button>
+          <button onClick={() => calcular("acao", "+")} className="h-12 bg-gray-400 text-black font-bold rounded shadow">+</button>
+
+          {/* Linha 4 */}
+          <button onClick={() => calcular("valor", "1")} className="h-12 bg-yellow-500 text-black font-bold rounded shadow">1</button>
+          <button onClick={() => calcular("valor", "2")} className="h-12 bg-yellow-500 text-black font-bold rounded shadow">2</button>
+          <button onClick={() => calcular("valor", "3")} className="h-12 bg-yellow-500 text-black font-bold rounded shadow">3</button>
+          <button onClick={() => calcular("acao", "=")} className="row-span-2 h-full bg-green-500 text-white font-bold rounded shadow">=</button>
+
+          {/* Linha 5 */}
+          <button onClick={() => calcular("valor", "0")} className="col-span-2 h-12 bg-yellow-500 text-black font-bold rounded shadow">0</button>
+          <button onClick={() => calcular("acao", ".")} className="h-12 bg-gray-400 text-black font-bold rounded shadow">.</button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
     </div>
   );
 }
